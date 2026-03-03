@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('computers', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->integer('number');
+            $table->string('brand');
+
         });
     }
 

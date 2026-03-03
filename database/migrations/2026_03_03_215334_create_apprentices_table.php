@@ -12,8 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('apprentices', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+                $table->id();
+                $table->timestamps();
+                $table->string('name');
+                $table->string('email')->unique();
+                $table->integer('cell_number');
+                $table->foreignId('course_id')->constrained('courses');
+                $table->foreignId('computer_id')->constrained('computers');
+
         });
     }
 
